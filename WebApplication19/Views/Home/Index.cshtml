@@ -1,0 +1,70 @@
+﻿@using WebApplication19.ViewModels
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model MatrixViewModel
+
+<form method="post">
+    <div class="form-group">
+        <label for="MatrixSize">Matrix size</label>
+        <select asp-for="MatrixSize" class="form-control d-inline-block w-auto">
+            <option value="3">3x3</option>
+            <option value="6">6x6</option>
+            <option value="9">9x9</option>
+        </select>
+        <button type="submit" name="operation" value="" class="btn btn-info ml-2">Apply size</button>
+    </div>
+
+    <div class="d-flex flex-nowrap overflow-auto mt-4">
+        <div class="me-4">
+            <h5>First Matrix</h5>
+            @for(int i = 0; i < Model.MatrixSize; i++)
+            {
+                <div class="d-flex mb-1">
+                    @for (int j = 0; j < Model.MatrixSize; j++)
+                    {
+                        <input type="number" name="FirstMatrix[@i][@j]" value="0" class="form-control form-control-sm ex-1" style="width:50px" />
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="me-4">
+            <h5>Second Matrix</h5>
+            @for (int i = 0; i < Model.MatrixSize; i++)
+            {
+                <div class="d-flex mb-1">
+                    @for (int j = 0; j < Model.MatrixSize; j++)
+                    {
+                        <input type="number" name="SecondMatrix[@i][@j]" value="0" class="form-control form-control-sm ex-1" style="width:50px" />
+                    }
+                </div>
+            }
+        </div>
+
+        @if(Model.ResultMatrix != null)
+        {
+            <div class="me-4">
+                <h5>Result Matrix</h5>
+                @for (int i = 0; i < Model.MatrixSize; i++)
+                {
+                    <div class="d-flex mb-1">
+                        @for (int j = 0; j < Model.MatrixSize; j++)
+                        {
+                            <input type="text" readonly class="form-control form-control-sm mx-1 bh-light" style="width:50px;" value="@Model.ResultMatrix[i, j]" />
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="form-group mt-3">
+            <label>Select an operation</label>
+            <div>
+                <button type="submit" name="operation" value="Add" class="btn btn-primary mr-2">Addition</button>
+                <button type="submit" name="operation" value="Multiply" class="btn btn-secondary">Multiplication</button>
+            </div>
+        </div>
+    </div>
+</form>
